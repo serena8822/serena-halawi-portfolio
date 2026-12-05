@@ -1246,7 +1246,7 @@ html.intro-merging body{overflow:hidden!important}
 @media(prefers-reduced-motion:reduce){.network-wordmark{animation-duration:5s}}
 </style>
 </head>
-<body><div id="portfolio-intro" aria-hidden="true"><div class="network-glow"></div><canvas id="intro-network" aria-hidden="true"></canvas><div class="network-wordmark"><span>AN ABSTRACT FIELD</span><i></i><span>DIGITAL MEDIA</span></div></div>
+<body><div id="portfolio-intro" aria-hidden="true"><div class="network-glow"></div><div class="opener-forms" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="opener-gate" aria-hidden="true"><div class="gate-ring"></div><div class="gate-half gate-left"></div><div class="gate-half gate-right"></div><div class="gate-core"></div></div><canvas id="intro-network" aria-hidden="true"></canvas><div class="network-wordmark"><span>AN ABSTRACT FIELD</span><i></i><span>DIGITAL MEDIA</span></div></div>
 <header class="top"><div class="brand">Serena Halawi <span>·</span> Digital Media</div></header>
 <nav class="scroll-track" aria-label="Portfolio navigation progress">
  
@@ -1479,6 +1479,12 @@ const totalVideos=projects.cut.length+projects.move.length;const videoCountLabel
 .nav-cursor{display:none!important}
 .all-visual-projects .tile .visual-expand{opacity:.92}
 .all-visual-projects .tile:hover .visual-expand,.all-visual-projects .tile:focus-within .visual-expand{opacity:1}
+/* Make the opening scene immediately legible, then zoom through the split portal. */
+#portfolio-intro{transform:scale(1);transform-origin:56% 47%;transition:opacity 1.7s cubic-bezier(.2,.72,.16,1),transform 1.7s cubic-bezier(.2,.72,.16,1)!important}
+#portfolio-intro.is-merging{transform:scale(1.055)}
+.opener-forms b{animation-duration:2.1s!important}
+.gate-ring{animation-duration:5.5s!important}
+.network-wordmark{bottom:clamp(38px,9vh,90px);font-size:clamp(9px,1vw,12px);text-shadow:0 0 18px rgba(94,188,255,.48)}
 </style>
 <script>
 (()=>{
