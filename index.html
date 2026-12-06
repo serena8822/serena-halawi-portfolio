@@ -1251,8 +1251,19 @@ html.intro-merging body{overflow:hidden!important}
 @media(max-width:520px){.network-wordmark{font-size:8px;gap:10px;letter-spacing:.16em}.network-wordmark i{width:22px}}
 @media(prefers-reduced-motion:reduce){.network-wordmark{animation-duration:5s}}
 </style>
+
+<style id="cinematic-opener-polish">
+.opener-camera{position:absolute;inset:0;width:100%;height:100%;transform-origin:52% 48%;animation:openerCameraCruise 5.2s cubic-bezier(.2,.72,.18,1) both;will-change:transform}
+html.intro-merging .opener-camera{animation:openerCameraDive 1.7s cubic-bezier(.62,0,.2,1) both}
+@keyframes openerCameraCruise{0%{transform:scale(1) translate3d(0,0,0)}24%{transform:scale(1.025) translate3d(-.35%,.2%,0) rotate(-.16deg)}58%{transform:scale(1.065) translate3d(.28%,-.32%,0) rotate(.12deg)}82%{transform:scale(1.095) translate3d(-.18%,-.5%,0) rotate(-.08deg)}100%{transform:scale(1.12) translate3d(0,-.75%,0)}}
+@keyframes openerCameraDive{from{transform:scale(1.12) translate3d(0,-.75%,0)}to{transform:scale(1.52) translate3d(.35%,-1.1%,0)}}
+.opener-forms b{width:clamp(52px,7vw,92px)!important;height:clamp(52px,7vw,92px)!important;border-radius:50%!important;background:radial-gradient(circle at 31% 27%,#efffff 0,rgba(83,229,255,.98) 9%,rgba(82,116,255,.88) 43%,rgba(173,84,255,.42) 69%,rgba(107,61,255,.04) 76%,transparent 78%)!important;border:1px solid rgba(188,241,255,.3);box-shadow:inset -5px -8px 18px rgba(17,31,114,.55),inset 4px 5px 14px rgba(229,255,255,.38),0 0 25px rgba(81,132,255,.55)!important}
+.nav-rail-line:after{display:none!important;content:none!important;animation:none!important}
+.nav-rail-line .scroll-fill{display:none!important}
+@media(prefers-reduced-motion:reduce){.opener-camera{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
 </head>
-<body><div id="portfolio-intro" aria-hidden="true"><div class="network-glow"></div><div class="opener-forms" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="opener-gate" aria-hidden="true"><div class="gate-ring"></div><div class="gate-half gate-left"></div><div class="gate-half gate-right"></div><div class="gate-core"></div></div><canvas id="intro-network" aria-hidden="true"></canvas><div class="network-wordmark"><span>AN ABSTRACT FIELD</span><i></i><span>DIGITAL MEDIA</span></div></div>
+<body><div id="portfolio-intro" aria-hidden="true"><div class="opener-camera"><div class="network-glow"></div><div class="opener-forms" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="opener-gate" aria-hidden="true"><div class="gate-ring"></div><div class="gate-half gate-left"></div><div class="gate-half gate-right"></div><div class="gate-core"></div></div><canvas id="intro-network" aria-hidden="true"></canvas><div class="network-wordmark"><span>AN ABSTRACT FIELD</span><i></i><span>DIGITAL MEDIA</span></div></div></div>
 <header class="top"><div class="brand">Serena Halawi <span>·</span> Digital Media</div></header>
 <nav class="scroll-track" aria-label="Portfolio navigation progress">
  
