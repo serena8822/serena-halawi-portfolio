@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="intro-active">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Serena Halawi — Digital Media Portfolio</title>
 <link rel="preload" as="image" href="assets/images/advanta.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="assets/images/website-redesign.jpg" fetchpriority="high">
@@ -1580,8 +1580,8 @@ const revealTargets=document.querySelectorAll('.top,.hero-copy,.hero-ux,.marquee
 revealTargets.forEach(el=>el.classList.add('reveal'));
 if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('is-visible',entry.isIntersecting)),{threshold:.08,rootMargin:'0px 0px -28px 0px'});window.portfolioRevealObserver=revealObserver;revealTargets.forEach(el=>revealObserver.observe(el));}else{revealTargets.forEach(el=>el.classList.add('is-visible'));}
 const particleCanvas=document.getElementById('ambient-particles'),pctx=particleCanvas.getContext('2d');
-let particleW=0,particleH=0,particleDpr=Math.min(window.devicePixelRatio||1,2),particles=[];
-function sizeParticles(){particleW=window.innerWidth;particleH=window.innerHeight;particleCanvas.width=particleW*particleDpr;particleCanvas.height=particleH*particleDpr;particleCanvas.style.width=particleW+'px';particleCanvas.style.height=particleH+'px';pctx.setTransform(particleDpr,0,0,particleDpr,0,0);particles=Array.from({length:Math.min(1200,Math.floor(particleW*particleH/1000))},()=>({x:Math.random()*particleW,y:Math.random()*particleH,r:.5+Math.random()*1.6,vx:(Math.random()-.5)*1.2,vy:.7+Math.random()*1.8,a:.46+Math.random()*.5,phase:Math.random()*6.28,c:Math.random()<.18?'140,190,255':'222,231,255',spark:Math.random()<.18}));}
+let particleW=0,particleH=0,particleDpr=Math.min(window.devicePixelRatio||1,window.innerWidth<800?1.25:1.5),particles=[];
+function sizeParticles(){particleW=window.innerWidth;particleH=window.innerHeight;particleCanvas.width=particleW*particleDpr;particleCanvas.height=particleH*particleDpr;particleCanvas.style.width=particleW+'px';particleCanvas.style.height=particleH+'px';pctx.setTransform(particleDpr,0,0,particleDpr,0,0);particles=Array.from({length:Math.min(window.innerWidth<800||navigator.hardwareConcurrency<=4?90:360,Math.floor(particleW*particleH/5000))},()=>({x:Math.random()*particleW,y:Math.random()*particleH,r:.5+Math.random()*1.6,vx:(Math.random()-.5)*1.2,vy:.7+Math.random()*1.8,a:.46+Math.random()*.5,phase:Math.random()*6.28,c:Math.random()<.18?'140,190,255':'222,231,255',spark:Math.random()<.18}));}
 function drawParticles(t){pctx.clearRect(0,0,particleW,particleH);for(const p of particles){p.x+=p.vx+Math.sin(t*.00036+p.phase)*.8;p.y-=p.vy;if(p.y<-5){p.y=particleH+5;p.x=Math.random()*particleW}if(p.x<-5)p.x=particleW+5;if(p.x>particleW+5)p.x=-5;const pulse=.58+.42*Math.sin(t*.001+p.phase),alpha=p.a*pulse;if(p.spark){pctx.beginPath();pctx.moveTo(p.x-p.vx*18,p.y+p.vy*18);pctx.lineTo(p.x,p.y);pctx.strokeStyle='rgba(222,231,255,'+(alpha*.7)+')';pctx.lineWidth=.7;pctx.stroke()}pctx.beginPath();pctx.arc(p.x,p.y,p.r*(p.spark?1.1:1),0,Math.PI*2);pctx.fillStyle='rgba('+p.c+','+alpha+')';pctx.shadowBlur=p.spark?10:0;pctx.shadowColor='rgba('+p.c+','+alpha+')';pctx.fill();if(p.spark&&pulse>.86){pctx.strokeStyle='rgba('+p.c+','+(alpha*.55)+')';pctx.lineWidth=.5;pctx.beginPath();pctx.moveTo(p.x-3,p.y);pctx.lineTo(p.x+3,p.y);pctx.moveTo(p.x,p.y-3);pctx.lineTo(p.x,p.y+3);pctx.stroke()}}pctx.shadowBlur=0;requestAnimationFrame(drawParticles);}
 sizeParticles();window.addEventListener('resize',sizeParticles);window.startAmbientParticles=()=>{if(!window.__ambientStarted){window.__ambientStarted=true;requestAnimationFrame(drawParticles)}};if(!document.documentElement.classList.contains('intro-active'))window.startAmbientParticles();
 
@@ -1608,7 +1608,7 @@ document.querySelectorAll('.tile-art img').forEach(img=>{
 })();
 </script>
 
-<script>(()=>{const intro=document.getElementById('portfolio-intro');if(!intro)return;let done=false;const merge=()=>{if(done)return;done=true;intro.classList.add('is-merging');document.documentElement.classList.add('intro-merging');document.documentElement.style.scrollBehavior='auto';history.scrollRestoration='manual';window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));window.setTimeout(()=>{document.documentElement.classList.remove('intro-active','intro-merging');intro.remove();window.startAmbientParticles?.()},1100)};const start=()=>window.setTimeout(merge,3100);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();</script><script>
+<script>(()=>{const intro=document.getElementById('portfolio-intro');if(!intro)return;let done=false;const merge=()=>{if(done)return;done=true;intro.classList.add('is-merging');document.documentElement.classList.add('intro-merging');document.documentElement.style.scrollBehavior='auto';history.scrollRestoration='manual';window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));window.setTimeout(()=>{document.documentElement.classList.remove('intro-active','intro-merging');intro.remove();window.startAmbientParticles?.()},1100)};const start=()=>window.setTimeout(merge,window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:3100);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();</script><script>
 (()=>{const rail=document.querySelector('.all-visual-projects'),track=document.querySelector('.visual-progress'),fill=track?.querySelector('span');if(!rail||!track||!fill)return;
 const sync=()=>{const max=rail.scrollWidth-rail.clientWidth;const pct=max>0?rail.scrollLeft/max*100:100;fill.style.width=pct+'%';track.setAttribute('aria-valuenow',String(Math.round(pct)))};
 document.querySelector('.visual-prev')?.addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.72,behavior:'smooth'}));
@@ -1689,6 +1689,54 @@ const totalVideos=projects.cut.length+projects.move.length;const videoCountLabel
 #portfolio-intro.is-merging .flash-core{animation:coreExit 1.05s cubic-bezier(.16,.72,.16,1) both!important}
 html.intro-merging body>*:not(#portfolio-intro){animation:portfolioZoomIn 1.08s cubic-bezier(.16,.72,.16,1) both!important;filter:none!important}
 @media(prefers-reduced-motion:reduce){#portfolio-intro.nova-intro,#portfolio-intro.nova-intro.is-merging{transition-duration:.3s!important}html.intro-merging body>*:not(#portfolio-intro){animation-duration:.3s!important}}
+</style><style id="device-compatibility">
+/* Safe-area and feature fallbacks for phones, tablets, and older browser engines. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100vh;min-height:100dvh}
+img,video,svg,canvas{max-width:100%}
+.top{padding-left:max(5vw,env(safe-area-inset-left,0px));padding-right:max(5vw,env(safe-area-inset-right,0px));padding-top:env(safe-area-inset-top,0px)}
+.hero,.section,.intro,.contact{padding-left:max(5vw,env(safe-area-inset-left,0px));padding-right:max(5vw,env(safe-area-inset-right,0px))}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid #70eaff;outline-offset:3px}
+@supports not (height:100dvh){body{min-height:100vh}}
+@supports not (aspect-ratio:16 / 9){
+ .thumb{height:auto;min-height:70px}
+ .project .thumb{position:relative;height:0;min-height:0;padding-top:56.25%}
+ .project .thumb img{position:absolute;inset:0}
+ .hero-ux img{height:54px}
+ .player{height:56.25vw;min-height:280px;max-height:82vh}
+ .player video{position:absolute;inset:0;width:100%;height:100%}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .hero-ux a,.contact-link{background:rgba(8,12,30,.96)}
+}
+@media(max-width:600px){
+ .hero{padding-top:max(24px,env(safe-area-inset-top,0px))}
+ .section-title h2{overflow-wrap:anywhere}
+ .ux-feature,.showcase-feature{min-width:0}
+ .player{min-height:240px}
+ .contact-links{width:100%}
+}
+@media(max-width:380px){
+ .hero-copy{max-width:100%}
+ .hero-ux{width:88vw;gap:5px}
+ .hero-ux span{font-size:7px}
+ .project{flex-basis:clamp(112px,42vw,160px)!important}
+ .section-title p{font-size:8px}
+ .grid-projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile{padding:12px;min-height:150px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .hero{min-height:560px}
+ #portfolio-intro{height:100vh!important;height:100dvh!important;min-height:100vh!important;min-height:100dvh!important}
+ .flash-camera{transform-origin:50% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .reveal{opacity:1!important;transform:none!important;filter:none!important}
+ #portfolio-intro.nova-intro,#portfolio-intro.nova-intro.is-merging{transition-duration:.3s!important}
+}
 </style></body></html>
 <!-- Clean Pages redeploy after duplicate-artifact retry. -->
 
