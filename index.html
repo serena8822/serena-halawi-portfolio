@@ -1484,7 +1484,7 @@ document.querySelectorAll('.tile-art img').forEach(img=>{
 })();
 </script>
 
-<script>(()=>{const intro=document.getElementById('portfolio-intro');if(!intro)return;let done=false;const merge=()=>{if(done)return;done=true;intro.classList.add('is-merging');document.documentElement.classList.add('intro-merging');window.scrollTo(0,0);window.setTimeout(()=>{document.documentElement.classList.remove('intro-active','intro-merging');intro.remove()},1700)};const start=()=>window.setTimeout(merge,5200);if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true})})();</script><script>
+<script>(()=>{const intro=document.getElementById('portfolio-intro');if(!intro)return;let done=false;const merge=()=>{if(done)return;done=true;intro.classList.add('is-merging');document.documentElement.classList.add('intro-merging');window.scrollTo(0,0);window.setTimeout(()=>{document.documentElement.classList.remove('intro-active','intro-merging');intro.remove()},1700)};const start=()=>window.setTimeout(merge,5200);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();</script><script>
 (()=>{const rail=document.querySelector('.all-visual-projects'),track=document.querySelector('.visual-progress'),fill=track?.querySelector('span');if(!rail||!track||!fill)return;
 const sync=()=>{const max=rail.scrollWidth-rail.clientWidth;const pct=max>0?rail.scrollLeft/max*100:100;fill.style.width=pct+'%';track.setAttribute('aria-valuenow',String(Math.round(pct)))};
 document.querySelector('.visual-prev')?.addEventListener('click',()=>rail.scrollBy({left:-rail.clientWidth*.72,behavior:'smooth'}));
