@@ -1532,17 +1532,17 @@ document.querySelectorAll('[data-ux]').forEach(btn=>btn.addEventListener('click'
  const src=resolvePortfolioMedia(p.file,'images');if(src){let im=[...visual.querySelectorAll('img.ux-project-image')].find(image=>image.dataset.src===src);if(!im){im=window.portfolioUXImageCache?.get(src)||new Image();im.classList.add('ux-project-image');im.dataset.src=src;im.decoding='sync';im.loading='eager';im.alt=p.name+' project preview';if(!im.src)im.src=src;visual.prepend(im)}im.alt=p.name+' project preview';visual.querySelectorAll('img.ux-project-image').forEach(image=>image.classList.toggle('is-current',image===im));const expand=visual.querySelector('.ux-expand')||document.createElement('button');if(!expand.isConnected){expand.type='button';expand.className='ux-expand';expand.setAttribute('aria-label','View '+p.name+' image full screen');expand.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M8 3 3 8m13-5 5 5M3 16l5 5m13-5-5 5"/></svg>';expand.addEventListener('click',e=>{e.stopPropagation();const box=document.getElementById('media-lightbox'),large=document.getElementById('lightbox-image');const activeImage=visual.querySelector('.ux-project-image.is-current');large.src=activeImage?.currentSrc||activeImage?.src||'';large.alt=document.getElementById('ux-name').textContent+' project image';box.classList.add('open')});visual.appendChild(expand)}}
 }));
 const projects={
- cut:[['The Ballerina · The Shoemaker · The Apprentice','Short film','','video-fallback.jpg'],['The Mandalorian','Documentary','','video-fallback.jpg'],['Believer','Music video','','video-fallback.jpg'],['Dune','Trailer','','video-fallback.jpg'],['Miami','Commercial','','video-fallback.jpg']],
+ cut:[['The Ballerina · The Shoemaker · The Apprentice','Short film','',''],['The Mandalorian','Documentary','',''],['Believer','Music video','',''],['Dune','Trailer','',''],['Miami','Commercial','','']],
  move:[
   ['Pope Leo — Portrait in Motion','Motion design','','pope-leo-poster.jpg'],
-  ['Ziad Al Rahbani — Sound in Motion','Motion design','','video-fallback.jpg'],
-  ['Ants — A Small World','Motion study','','video-fallback.jpg'],
-  ['Racing Cars','Motion design','','video-fallback.jpg'],
-  ['Haunted House — Exterior Illustration','Environment','','video-fallback.jpg'],
-  ['Haunted Room — Interior Illustration','Environment','','video-fallback.jpg'],
-  ['Sunset / Sunrise — Light Study','Motion study','','video-fallback.jpg'],
-  ['Space — Cosmic Study','Visual experiment','','video-fallback.jpg'],
-  ['Dancing Frog — Character Motion','Character animation','','video-fallback.jpg']
+  ['Ziad Al Rahbani — Sound in Motion','Motion design','',''],
+  ['Ants — A Small World','Motion study','',''],
+  ['Racing Cars','Motion design','',''],
+  ['Haunted House — Exterior Illustration','Environment','',''],
+  ['Haunted Room — Interior Illustration','Environment','',''],
+  ['Sunset / Sunrise — Light Study','Motion study','',''],
+  ['Space — Cosmic Study','Visual experiment','',''],
+  ['Dancing Frog — Character Motion','Character animation','','']
  ]
 };
 const PROJECT_API_BASE='https://portfolio-media-api.halawiserena.workers.dev';
@@ -1551,13 +1551,13 @@ let uxImageRequest=0;let category='cut';const list=document.getElementById('proj
 function selectProject(i){
  [...list.children].forEach((b,j)=>b.classList.toggle('active',i===j));
  const p=projects[category][i];player.classList.remove('has-video');
- player.innerHTML=`<video controls playsinline preload="none" poster="assets/images/video-fallback.jpg" aria-label="${p[0]} video"></video><div class=\"empty\"><h3>${p[0]}</h3></div>`;
- const v=player.querySelector('video');v.poster=p[3]?resolvePortfolioMedia(p[3],'images'):'assets/images/video-fallback.jpg';player.classList.add('has-poster');const source=resolvePortfolioMedia(p[2]);if(source)v.src=source;v.addEventListener('loadeddata',()=>player.classList.add('has-video'));v.addEventListener('error',()=>{player.classList.remove('has-video');v.poster='assets/images/video-fallback.jpg';player.classList.add('has-poster')});
+ player.innerHTML=`<video controls playsinline preload="none"  aria-label="${p[0]} video"></video><div class=\"empty\"><h3>${p[0]}</h3></div>`;
+ const v=player.querySelector('video');if(p[3]){v.poster=resolvePortfolioMedia(p[3],'images');player.classList.add('has-poster')}else{v.removeAttribute('poster');player.classList.remove('has-poster')}const source=resolvePortfolioMedia(p[2]);if(source)v.src=source;v.addEventListener('loadeddata',()=>player.classList.add('has-video'));v.addEventListener('error',()=>{player.classList.remove('has-video');v.removeAttribute('poster');player.classList.remove('has-poster')});
  const nowPlaying=document.getElementById('now-playing');if(nowPlaying)nowPlaying.textContent='SELECTED / '+p[0].toUpperCase();
 }
 function renderProjects(){
  const data=projects[category];document.getElementById('rail-title').textContent=category==='cut'?'THE STORY ROOM':'THE MOTION ROOM';document.getElementById('count').textContent=String(data.length).padStart(2,'0')+' PIECES';list.innerHTML='';
- data.forEach((p,i)=>{const b=document.createElement('button');b.className='project'+(i===0?' active':'');b.innerHTML=`<span class="thumb"><img class="thumb-poster" alt="" decoding="async" loading="lazy" width="640" height="360"><video muted loop playsinline preload="none" aria-label="${p[0]} preview"></video><span class="thumb-fallback">${p[0]}</span></span><span><span class="project-name">${p[0]}</span><span class="project-type">${p[1]}</span></span>`;const preview=b.querySelector('video'),thumbImage=b.querySelector('.thumb-poster');if(p[3]){thumbImage.src=resolvePortfolioMedia(p[3],'images');thumbImage.fetchPriority=i===0?'high':'low';b.classList.add('has-poster');thumbImage.addEventListener('error',()=>{thumbImage.src='assets/images/video-fallback.jpg';thumbImage.fetchPriority='low'},{once:true})}else thumbImage.remove();if(p[3])preview.poster=resolvePortfolioMedia(p[3],'images');const isPope=p[0].startsWith('Pope Leo');if(isPope){preview.remove()}else{const playPreview=()=>{const source=resolvePortfolioMedia(p[2]);if(!source)return;if(!preview.src){preview.src=source;preview.load()}preview.play().catch(()=>{})};b.addEventListener('pointerenter',playPreview);b.addEventListener('focus',playPreview);b.addEventListener('pointerleave',()=>preview.pause());b.addEventListener('blur',()=>preview.pause())}b.addEventListener('click',()=>selectProject(i));list.appendChild(b)});list.scrollLeft=0;list.scrollTop=0;selectProject(0);requestAnimationFrame(updateProjectScrollControls);
+ data.forEach((p,i)=>{const b=document.createElement('button');b.className='project'+(i===0?' active':'');b.innerHTML=`<span class="thumb"><img class="thumb-poster" alt="" decoding="async" loading="lazy" width="640" height="360"><video muted loop playsinline preload="none" aria-label="${p[0]} preview"></video><span class="thumb-fallback">${p[0]}</span></span><span><span class="project-name">${p[0]}</span><span class="project-type">${p[1]}</span></span>`;const preview=b.querySelector('video'),thumbImage=b.querySelector('.thumb-poster');if(p[3]){thumbImage.src=resolvePortfolioMedia(p[3],'images');thumbImage.fetchPriority=i===0?'high':'low';b.classList.add('has-poster');thumbImage.addEventListener('error',()=>{thumbImage.remove();b.classList.remove('has-poster')},{once:true})}else thumbImage.remove();if(p[3])preview.poster=resolvePortfolioMedia(p[3],'images');const isPope=p[0].startsWith('Pope Leo');if(isPope){preview.remove()}else{const playPreview=()=>{const source=resolvePortfolioMedia(p[2]);if(!source)return;if(!preview.src){preview.src=source;preview.load()}preview.play().catch(()=>{})};b.addEventListener('pointerenter',playPreview);b.addEventListener('focus',playPreview);b.addEventListener('pointerleave',()=>preview.pause());b.addEventListener('blur',()=>preview.pause())}b.addEventListener('click',()=>selectProject(i));list.appendChild(b)});list.scrollLeft=0;list.scrollTop=0;selectProject(0);requestAnimationFrame(updateProjectScrollControls);
 }
 document.querySelectorAll('.vtab').forEach(t=>t.addEventListener('click',()=>{category=t.dataset.category;document.querySelectorAll('.vtab').forEach(x=>x.classList.toggle('active',x===t));renderProjects()}));
 renderProjects();
