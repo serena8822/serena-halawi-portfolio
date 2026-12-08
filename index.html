@@ -1684,7 +1684,7 @@ const totalVideos=projects.cut.length+projects.move.length;const videoCountLabel
    if(moods.length<3)return;
    const media=moods.map(p=>({url:p.url.startsWith('/')?API+p.url:p.url,thumbUrl:p.thumbUrl?(p.thumbUrl.startsWith('/')?API+p.thumbUrl:p.thumbUrl):'assets/images/video-fallback.jpg'}));
    choices.forEach((button,i)=>button.addEventListener('click',()=>{const p=media[i];if(!p)return;moodVideo.pause();moodVideo.src=p.url;moodVideo.removeAttribute('poster');moodVideo.load();moodVideo.play().catch(()=>{})}));
-   moodVideo.pause();moodVideo.removeAttribute('poster');moodVideo.removeAttribute('src');moodVideo.load();
+   const initial=media[0];moodVideo.removeAttribute('poster');moodVideo.src=initial.url;moodVideo.load();
   }).catch(error=>console.info('Mood videos could not be loaded.',error))
  }
 })();
