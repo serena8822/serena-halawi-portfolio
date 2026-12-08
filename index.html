@@ -1546,7 +1546,7 @@ function selectProject(i){
  const p=projects[category][i];player.classList.remove('has-video');
  player.innerHTML=`<video controls playsinline preload="metadata" aria-label="${p[0]} video"></video><div class=\"empty\"><h3>${p[0]}</h3></div>`;
  const v=player.querySelector('video');v.src=resolvePortfolioMedia(p[2]);if(p[3])v.poster=resolvePortfolioMedia(p[3],'images');v.addEventListener('loadeddata',()=>player.classList.add('has-video'));v.addEventListener('error',()=>player.classList.remove('has-video'));
- document.getElementById('now-playing').textContent='SELECTED / '+p[0].toUpperCase();
+ const nowPlaying=document.getElementById('now-playing');if(nowPlaying)nowPlaying.textContent='SELECTED / '+p[0].toUpperCase();
 }
 function renderProjects(){
  const data=projects[category];document.getElementById('rail-title').textContent=category==='cut'?'THE STORY ROOM':'THE MOTION ROOM';document.getElementById('count').textContent=String(data.length).padStart(2,'0')+' PIECES';list.innerHTML='';
