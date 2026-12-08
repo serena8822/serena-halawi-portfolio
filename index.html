@@ -1486,7 +1486,7 @@ html.intro-merging body>*:not(#portfolio-intro){animation:portfolioZoomIn 1.08s 
    <button class="mood-choice" type="button" role="tab" aria-selected="false" data-mood="1"><span class="mood-num">02</span><strong>Sad</strong><span class="mood-arrow">↗</span></button>
    <button class="mood-choice" type="button" role="tab" aria-selected="false" data-mood="2"><span class="mood-num">03</span><strong>Tension</strong><span class="mood-arrow">↗</span></button>
   </div>
-  <div class="mood-screen"><video id="mood-player" controls playsinline preload="none" poster="assets/images/video-fallback.jpg" aria-label="Selected mood video"></video></div>
+  <div class="mood-screen"><video id="mood-player" controls playsinline preload="none" aria-label="Selected mood video"></video></div>
  </div>
 </section>
 
@@ -1585,7 +1585,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lightbox.classList.r
 
 const revealSelector='.top,.hero-copy,.hero-ux,.marquee,.intro,.section,.section-title,.section-title>*,.ux-controls,.ux-feature,.ux-visual,.ux-info,.showcase-feature,.video-tabs,.rail,.video-layout-wrap,.visual-rail-head,.all-visual-projects .tile,.mood-player-layout,.mood-tile,.contact-panel,.contact-bottom,.contact h2,.contact-links,.contact-kicker';
 let revealScrollY=window.scrollY,revealDirection='down',revealTargets=new Set(),revealRaf=0;
-function syncPortfolioReveals(){revealTargets.forEach(el=>{if(!el.isConnected){revealTargets.delete(el);return}const rect=el.getBoundingClientRect(),inRange=rect.top<window.innerHeight*.9&&rect.bottom>0;if(revealDirection==='up'){el.dataset.revealDownRun='false';if(inRange){el.classList.remove('reveal-reset-instant');el.classList.add('reveal-instant','is-visible')}return}if(inRange&&(el.dataset.revealDownRun!=='true'||!el.classList.contains('is-visible'))){el.classList.remove('is-visible','reveal-instant','reveal-reset-instant');void el.offsetHeight;el.classList.add('is-visible');el.dataset.revealDownRun='true'}else if(!inRange){el.dataset.revealDownRun='false';if(rect.bottom<=0){el.classList.add('reveal-reset-instant');el.classList.remove('is-visible','reveal-instant')}}})}
+function syncPortfolioReveals(){revealTargets.forEach(el=>{if(!el.isConnected){revealTargets.delete(el);return}const rect=el.getBoundingClientRect(),inRange=rect.top<window.innerHeight*.9&&rect.bottom>0;if(revealDirection==='up'){el.dataset.revealDownRun='false';el.classList.remove('reveal-reset-instant');if(inRange)el.classList.add('reveal-instant','is-visible');else{el.classList.add('reveal-reset-instant');el.classList.remove('is-visible','reveal-instant')}return}if(!inRange){el.dataset.revealDownRun='false';el.classList.add('reveal-reset-instant');el.classList.remove('is-visible','reveal-instant');return}if(el.dataset.revealDownRun!=='true'||!el.classList.contains('is-visible')){el.classList.remove('is-visible','reveal-instant','reveal-reset-instant');void el.offsetHeight;el.classList.add('is-visible');el.dataset.revealDownRun='true'}})}
 function queuePortfolioRevealSync(){if(revealRaf)return;revealRaf=requestAnimationFrame(()=>{revealRaf=0;syncPortfolioReveals()})}
 window.addEventListener('scroll',()=>{const y=window.scrollY;if(y===revealScrollY)return;revealDirection=y<revealScrollY?'up':'down';revealScrollY=y;queuePortfolioRevealSync()},{passive:true});
 window.portfolioRevealObserver={sync:syncPortfolioReveals};
@@ -1684,7 +1684,7 @@ const totalVideos=projects.cut.length+projects.move.length;const videoCountLabel
    if(moods.length<3)return;
    const media=moods.map(p=>({url:p.url.startsWith('/')?API+p.url:p.url,thumbUrl:p.thumbUrl?(p.thumbUrl.startsWith('/')?API+p.thumbUrl:p.thumbUrl):'assets/images/video-fallback.jpg'}));
    choices.forEach((button,i)=>button.addEventListener('click',()=>{const p=media[i];if(!p)return;moodVideo.pause();moodVideo.src=p.url;moodVideo.removeAttribute('poster');moodVideo.load();moodVideo.play().catch(()=>{})}));
-   const initial=media[0];moodVideo.removeAttribute('poster');moodVideo.src=initial.url;moodVideo.load();
+   moodVideo.pause();moodVideo.removeAttribute('poster');moodVideo.removeAttribute('src');moodVideo.load();
   }).catch(error=>console.info('Mood videos could not be loaded.',error))
  }
 })();
