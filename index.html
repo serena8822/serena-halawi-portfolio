@@ -1402,6 +1402,15 @@ html.intro-merging body>*:not(#portfolio-intro){animation:portfolioZoomIn 1.08s 
 @keyframes portfolioZoomIn{0%{transform:scale(1.045);opacity:.72}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.flash-camera,.flash-backdrop,.flash-cloud,.flash-orb,.flash-disc,.flash-prism,.flash-core,.flash-core i,.flash-specks b{animation-duration:.01ms!important;animation-iteration-count:1!important}#portfolio-intro.nova-intro{transition-duration:.3s!important}html.intro-merging body>*:not(#portfolio-intro){animation-duration:.3s!important}}
 </style>
+
+<style id="gallery-hover-corner-fix">
+/* Preserve the gallery silhouettes while hovered media scales. */
+.all-visual-projects .tile-art{border-radius:42% 10% 24% 12% / 14% 22% 10% 34%!important;overflow:hidden!important;}
+.all-visual-projects .tile:nth-child(3n+2) .tile-art{border-radius:13% 36% 10% 32% / 28% 12% 31% 13%!important;}
+.all-visual-projects .tile:nth-child(3n) .tile-art{border-radius:18% 12% 39% 9% / 12% 34% 11% 28%!important;}
+.all-visual-projects .tile-art img{border-radius:inherit!important;}
+.all-visual-projects .tile:hover .tile-art{transform:none!important;}
+</style>
 </head>
 
 <body><div id="portfolio-intro" class="nova-intro" aria-hidden="true">
